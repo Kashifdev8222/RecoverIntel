@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { ChevronDown, Search, SearchX } from "lucide-react";
 import { faqCategories } from "@/data/faqs";
 import { Container } from "@/components/ui/Container";
@@ -70,12 +71,12 @@ export function FaqSection() {
             </p>
             <p className="mt-2 text-sm text-slate-600">
               Try different keywords, or explore our{" "}
-              <a
+              <Link
                 href="/knowledge-center"
                 className="font-semibold text-teal-700 underline underline-offset-2"
               >
                 Knowledge Center
-              </a>{" "}
+              </Link>{" "}
               for in-depth guides.
             </p>
           </div>
