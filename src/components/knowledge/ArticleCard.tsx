@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
-import type { Article } from "@/data/articles";
+import type { Article } from "@/lib/articles";
+import { computeReadingMinutes } from "@/lib/articles";
 
 export function ArticleCard({ article }: { article: Article }) {
   return (
@@ -10,7 +11,7 @@ export function ArticleCard({ article }: { article: Article }) {
     >
       <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
         <Clock className="size-3.5" aria-hidden />
-        <span>{article.readingMinutes} min read</span>
+        <span>{computeReadingMinutes(article.content)} min read</span>
       </div>
       <h3 className="mt-3 text-lg font-bold leading-snug text-brand-950 transition-colors group-hover:text-brand-800">
         {article.title}

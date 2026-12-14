@@ -1,5 +1,5 @@
 import { ExternalLink, Landmark } from "lucide-react";
-import type { ArticleSource } from "@/data/articles";
+import type { ArticleSource } from "@/lib/articles";
 
 export function SourcesSection({ sources }: { sources: ArticleSource[] }) {
   return (

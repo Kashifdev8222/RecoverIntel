@@ -6,7 +6,11 @@ import { LinkButton } from "@/components/ui/LinkButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CategoryIcon } from "@/components/knowledge/CategoryIcon";
 import { ArticleCard } from "@/components/knowledge/ArticleCard";
-import { articles, getArticlesByCategory } from "@/data/articles";
+import {
+  computeReadingMinutes,
+  getPublishedArticles,
+  pickArticlesBySlugs,
+} from "@/lib/articles";
 import { categories } from "@/lib/knowledge";
 import { formatDisplayDate } from "@/lib/utils";
 
@@ -22,10 +26,9 @@ const featuredSlugs = [
   "how-to-verify-an-online-broker-or-financial-service-provider",
 ];
 
-export default function KnowledgeCenterPage() {
-  const featured = featuredSlugs
-    .map((slug) => articles.find((a) => a.slug === slug))
-    .filter((a): a is NonNullable<typeof a> => Boolean(a));
+export default async function KnowledgeCenterPage() {
+  const articles = await getPublishedArticles();
+  const featured = pickArticlesBySlugs(articles, featuredSlugs);
 
   return (
     <>
@@ -63,7 +66,9 @@ export default function KnowledgeCenterPage() {
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((category) => {
-              const count = getArticlesByCategory(category.slug).length;
+              const count = articles.filter(
+                (a) => a.category === category.slug
+              ).length;
               return (
                 <Link
                   key={category.slug}
@@ -116,11 +121,13 @@ export default function KnowledgeCenterPage() {
           <SectionHeading
             eyebrow="All articles"
             title="The complete library"
-            description="Ten complete educational articles — with more planned over the coming months."
+            description="Every published article, organized by category — with more planned over the coming months."
           />
           <div className="mx-auto mt-12 max-w-4xl space-y-10">
             {categories.map((category) => {
-              const categoryArticles = getArticlesByCategory(category.slug);
+              const categoryArticles = articles.filter(
+                (a) => a.category === category.slug
+              );
               if (categoryArticles.length === 0) return null;
               return (
                 <div key={category.slug}>
@@ -150,8 +157,10 @@ export default function KnowledgeCenterPage() {
                               {article.title}
                             </span>
                             <span className="mt-0.5 block text-sm text-slate-500">
-                              {article.readingMinutes} min read · Reviewed{" "}
-                              {formatDisplayDate(article.lastReviewed)}
+                              {computeReadingMinutes(article.content)} min read
+                              {article.lastReviewed
+                                ? ` · Reviewed ${formatDisplayDate(article.lastReviewed)}`
+                                : ""}
                             </span>
                           </span>
                           <ArrowRight

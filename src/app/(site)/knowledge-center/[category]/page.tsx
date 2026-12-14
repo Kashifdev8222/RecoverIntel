@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/knowledge/Breadcrumbs";
 import { ArticleCard } from "@/components/knowledge/ArticleCard";
 import { CategoryIcon } from "@/components/knowledge/CategoryIcon";
-import { getArticlesByCategory } from "@/data/articles";
+import { getPublishedArticles } from "@/lib/articles";
 import { categories, getCategory } from "@/lib/knowledge";
 
 type Props = {
@@ -36,7 +36,8 @@ export default async function CategoryPage({ params }: Props) {
     notFound();
   }
 
-  const categoryArticles = getArticlesByCategory(category.slug);
+  const allArticles = await getPublishedArticles();
+  const categoryArticles = allArticles.filter((a) => a.category === category.slug);
   const otherCategories = categories.filter((c) => c.slug !== category.slug);
 
   return (
