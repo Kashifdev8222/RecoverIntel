@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft } from "lucide-react";
 import { createServiceClient } from "@/lib/supabase/server";
+import { FollowUpControls } from "@/components/admin/FollowUpControls";
 
 export const metadata: Metadata = {
   title: "Submission Details",
@@ -33,6 +34,8 @@ type SubmissionDetail = {
   contact_permission: boolean;
   newsletter_consent: boolean;
   consent_version: string | null;
+  followup_status: string;
+  followup_notes: string | null;
 };
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -209,6 +212,24 @@ async function SubmissionDetailData({ id }: { id: string }) {
             Privacy policy acknowledged: {row.privacy_ack ? "Yes" : "No"}.
             Contact permission covers research follow-up only — never sales.
           </p>
+        </div>
+
+        <div className="mt-8 rounded-xl bg-slate-50 p-6">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-brand-950">
+            Research follow-up
+          </h2>
+          <p className="mt-2 text-xs text-slate-500">
+            Track research-only follow-up. This workflow is separate from all
+            marketing and sales activity.
+          </p>
+          <div className="mt-4">
+            <FollowUpControls
+              submissionId={row.id}
+              contactPermission={row.contact_permission}
+              initialStatus={row.followup_status}
+              initialNotes={row.followup_notes}
+            />
+          </div>
         </div>
       </div>
     </div>

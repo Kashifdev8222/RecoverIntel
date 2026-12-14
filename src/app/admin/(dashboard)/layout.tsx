@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { BarChart3, FileText, Inbox, ShieldCheck } from "lucide-react";
+import { BarChart3, FileText, Inbox, Mail, ShieldCheck } from "lucide-react";
 import { LogoutButton } from "@/components/admin/LogoutButton";
 import { requireAdmin } from "@/lib/admin-auth";
 
@@ -8,6 +8,7 @@ const navItems = [
   { label: "Overview", href: "/admin/overview", icon: BarChart3 },
   { label: "Submissions", href: "/admin/submissions", icon: Inbox },
   { label: "Articles", href: "/admin/articles", icon: FileText },
+  { label: "Emails", href: "/admin/emails", icon: Mail },
 ];
 
 function AdminLoading() {

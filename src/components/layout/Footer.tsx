@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { CopyrightYear } from "@/components/ui/CopyrightYear";
+import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
 import { legalNav, site } from "@/lib/site";
 
 const learnLinks = [
@@ -92,6 +93,19 @@ export function Footer() {
               Never share passwords, verification codes or recovery phrases
               with anyone.
             </p>
+          </div>
+        </div>
+
+        <div className="mt-12 rounded-2xl border border-white/10 bg-white/5 p-6">
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-white">
+            Free educational updates
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-slate-400">
+            Receive our six-part financial awareness series and occasional
+            educational updates. Free forever, unsubscribe any time.
+          </p>
+          <div className="mt-4">
+            <NewsletterForm />
           </div>
         </div>
 
