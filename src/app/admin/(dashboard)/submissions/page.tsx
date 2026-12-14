@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { ChevronRight } from "lucide-react";
 import { createServiceClient } from "@/lib/supabase/server";
@@ -8,8 +9,6 @@ export const metadata: Metadata = {
   title: "Research Submissions",
   robots: { index: false, follow: false },
 };
-
-export const instant = false;
 
 const PAGE_SIZE = 50;
 
@@ -23,13 +22,17 @@ type SubmissionRow = {
   contact_permission: boolean;
 };
 
-export default async function AdminSubmissionsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>;
-}) {
+function SubmissionsSkeleton() {
+  return (
+    <div className="animate-pulse space-y-6" aria-hidden>
+      <div className="h-8 w-40 rounded-lg bg-slate-200" />
+      <div className="h-96 rounded-2xl bg-slate-100" />
+    </div>
+  );
+}
+
+async function SubmissionsData({ page }: { page: string | undefined }) {
   await connection();
-  const { page } = await searchParams;
   const pageIndex = Math.max(0, Number.parseInt(page ?? "0", 10) || 0);
 
   const client = createServiceClient();
@@ -164,5 +167,18 @@ export default async function AdminSubmissionsPage({
         </div>
       )}
     </div>
+  );
+}
+
+export default async function AdminSubmissionsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
+  const { page } = await searchParams;
+  return (
+    <Suspense fallback={<SubmissionsSkeleton />}>
+      <SubmissionsData page={page} />
+    </Suspense>
   );
 }

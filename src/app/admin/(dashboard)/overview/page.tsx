@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { BarChart3, Globe2, Inbox, Timer } from "lucide-react";
 import { getResearchStats } from "@/lib/supabase/stats";
 
@@ -7,7 +8,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const instant = false;
 
 function BarRow({ label, count, max }: { label: string; count: number; max: number }) {
   const pct = max > 0 ? Math.round((count / max) * 100) : 0;
@@ -27,7 +27,22 @@ function BarRow({ label, count, max }: { label: string; count: number; max: numb
   );
 }
 
-export default async function AdminOverviewPage() {
+function OverviewSkeleton() {
+  return (
+    <div className="animate-pulse space-y-6" aria-hidden>
+      <div className="h-8 w-36 rounded-lg bg-slate-200" />
+      <div className="h-4 w-72 rounded bg-slate-200" />
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="h-32 rounded-2xl bg-slate-100" />
+        <div className="h-32 rounded-2xl bg-slate-100" />
+        <div className="h-32 rounded-2xl bg-slate-100" />
+      </div>
+      <div className="h-72 rounded-2xl bg-slate-100" />
+    </div>
+  );
+}
+
+async function OverviewData() {
   const stats = await getResearchStats();
   const maxIssue = Math.max(...stats.issues.map((i) => i.count), 1);
   const maxCountry = Math.max(...stats.countries.map((c) => c.count), 1);
@@ -150,5 +165,13 @@ export default async function AdminOverviewPage() {
         </section>
       </div>
     </div>
+  );
+}
+
+export default function AdminOverviewPage() {
+  return (
+    <Suspense fallback={<OverviewSkeleton />}>
+      <OverviewData />
+    </Suspense>
   );
 }

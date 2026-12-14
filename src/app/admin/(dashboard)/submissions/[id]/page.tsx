@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft } from "lucide-react";
@@ -10,7 +11,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const instant = false;
 
 type SubmissionDetail = {
   id: string;
@@ -46,13 +46,17 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-export default async function SubmissionDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+function DetailSkeleton() {
+  return (
+    <div className="animate-pulse space-y-6" aria-hidden>
+      <div className="h-6 w-40 rounded-lg bg-slate-200" />
+      <div className="h-96 rounded-2xl bg-slate-100" />
+    </div>
+  );
+}
+
+async function SubmissionDetailData({ id }: { id: string }) {
   await connection();
-  const { id } = await params;
 
   const client = createServiceClient();
   const { data, error } = await client
@@ -208,5 +212,18 @@ export default async function SubmissionDetailPage({
         </div>
       </div>
     </div>
+  );
+}
+
+export default async function SubmissionDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  return (
+    <Suspense fallback={<DetailSkeleton />}>
+      <SubmissionDetailData id={id} />
+    </Suspense>
   );
 }

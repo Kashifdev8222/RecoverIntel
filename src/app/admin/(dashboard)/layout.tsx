@@ -1,50 +1,24 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { BarChart3, Inbox, ShieldCheck } from "lucide-react";
 import { LogoutButton } from "@/components/admin/LogoutButton";
-import { createAuthClient, isAdmin } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-auth";
 
 const navItems = [
   { label: "Overview", href: "/admin/overview", icon: BarChart3 },
   { label: "Submissions", href: "/admin/submissions", icon: Inbox },
 ];
 
-export default async function AdminDashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const store = await cookies();
-  const access = store.get("ri_access")?.value;
-  const refresh = store.get("ri_refresh")?.value;
+function AdminLoading() {
+  return (
+    <div className="flex min-h-screen flex-1 items-center justify-center bg-slate-50">
+      <p className="text-sm font-medium text-slate-500">Checking access…</p>
+    </div>
+  );
+}
 
-  const client = createAuthClient();
-  let authenticated = false;
-
-  if (access) {
-    const { data, error } = await client.auth.getUser(access);
-    if (!error && data.user && isAdmin(data.user.app_metadata)) {
-      authenticated = true;
-    }
-  }
-
-  if (!authenticated && refresh) {
-    const { data, error } = await client.auth.refreshSession({
-      refresh_token: refresh,
-    });
-    if (!error && data.session && data.user && isAdmin(data.user.app_metadata)) {
-      redirect(
-        `/api/admin/persist?access=${encodeURIComponent(
-          data.session.access_token
-        )}&refresh=${encodeURIComponent(data.session.refresh_token)}`
-      );
-    }
-  }
-
-  if (!authenticated) {
-    redirect("/admin/login");
-  }
+async function AdminShell({ children }: { children: React.ReactNode }) {
+  await requireAdmin();
 
   return (
     <div className="flex min-h-screen bg-slate-50">
@@ -85,5 +59,17 @@ export default async function AdminDashboardLayout({
         <main className="p-4 sm:p-8">{children}</main>
       </div>
     </div>
+  );
+}
+
+export default function AdminDashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense fallback={<AdminLoading />}>
+      <AdminShell>{children}</AdminShell>
+    </Suspense>
   );
 }

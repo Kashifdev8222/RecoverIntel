@@ -1,5 +1,5 @@
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { LinkButton } from "@/components/ui/LinkButton";
 
 export default function NotFound() {
   return (
@@ -11,12 +11,12 @@ export default function NotFound() {
       <p className="mx-auto mt-3 max-w-md text-slate-600">
         The page you are looking for may have moved or no longer exists.
       </p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <LinkButton href="/" variant="secondary">
-          Back to Home
-        </LinkButton>
-        <LinkButton href="/knowledge-center">Knowledge Center</LinkButton>
-      </div>
+      <Link
+        href="/"
+        className="mt-8 inline-flex items-center justify-center rounded-lg bg-brand-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800"
+      >
+        Back to Home
+      </Link>
     </Container>
   );
 }
