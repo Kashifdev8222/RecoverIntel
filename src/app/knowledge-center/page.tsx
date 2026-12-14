@@ -8,6 +8,7 @@ import { CategoryIcon } from "@/components/knowledge/CategoryIcon";
 import { ArticleCard } from "@/components/knowledge/ArticleCard";
 import { articles, getArticlesByCategory } from "@/data/articles";
 import { categories } from "@/lib/knowledge";
+import { formatDisplayDate } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Knowledge Center",
@@ -150,7 +151,7 @@ export default function KnowledgeCenterPage() {
                             </span>
                             <span className="mt-0.5 block text-sm text-slate-500">
                               {article.readingMinutes} min read · Reviewed{" "}
-                              {article.lastReviewed}
+                              {formatDisplayDate(article.lastReviewed)}
                             </span>
                           </span>
                           <ArrowRight

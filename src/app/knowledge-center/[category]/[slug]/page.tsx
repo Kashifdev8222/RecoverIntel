@@ -15,6 +15,7 @@ import {
   getRelatedArticles,
 } from "@/data/articles";
 import { getCategory } from "@/lib/knowledge";
+import { formatDisplayDate } from "@/lib/utils";
 
 type Props = {
   params: Promise<{ category: string; slug: string }>;
@@ -91,11 +92,11 @@ export default async function ArticlePage({ params }: Props) {
           </span>
           <span className="inline-flex items-center gap-1.5">
             <CalendarDays className="size-4 text-slate-400" aria-hidden />
-            Published {article.published}
+            Published {formatDisplayDate(article.published)}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <RefreshCw className="size-4 text-slate-400" aria-hidden />
-            Last reviewed {article.lastReviewed}
+            Last reviewed {formatDisplayDate(article.lastReviewed)}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Clock className="size-4 text-slate-400" aria-hidden />
