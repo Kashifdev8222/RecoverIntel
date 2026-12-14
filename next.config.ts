@@ -13,6 +13,18 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Admin routes contain private consumer data — never store or share
+  // their responses in any cache.
+  headers: async () => [
+    {
+      source: "/admin/:path*",
+      headers: [{ key: "Cache-Control", value: "private, no-store" }],
+    },
+    {
+      source: "/api/admin/:path*",
+      headers: [{ key: "Cache-Control", value: "private, no-store" }],
+    },
+  ],
 };
 
 const withMDX = createMDX({
