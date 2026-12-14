@@ -12,6 +12,8 @@ export type NavItem = {
   label: string;
   href: string;
   children?: NavItem[];
+  /** Dropdown alignment on desktop — right-aligned for the last menu items. */
+  align?: "left" | "right";
 };
 
 export const mainNav: NavItem[] = [
@@ -94,6 +96,7 @@ export const mainNav: NavItem[] = [
   {
     label: "Official Resources",
     href: "/official-resources",
+    align: "right",
     children: [
       {
         label: "Financial Regulators",
@@ -112,6 +115,7 @@ export const mainNav: NavItem[] = [
   {
     label: "About Us",
     href: "/about",
+    align: "right",
     children: [
       { label: "Our Mission", href: "/about/mission" },
       { label: "Corporate Transparency", href: "/about/transparency" },

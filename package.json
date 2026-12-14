@@ -26,6 +26,8 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "pg": "^8.23.1",
+    "puppeteer-core": "^26.1.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

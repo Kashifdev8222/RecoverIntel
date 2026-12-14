@@ -66,7 +66,7 @@ export function Header() {
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="hidden items-center lg:flex" aria-label="Main">
+          <nav className="hidden items-center xl:flex" aria-label="Main">
             {mainNav.map((item) =>
               item.children ? (
                 <div
@@ -108,7 +108,8 @@ export function Header() {
                   </Link>
                   <div
                     className={cn(
-                      "absolute left-0 top-full z-50 w-72 pt-1.5 transition-opacity duration-150",
+                      "absolute top-full z-50 w-72 pt-1.5 transition-opacity duration-150",
+                      item.align === "right" ? "right-0" : "left-0",
                       openMenu === item.href
                         ? "visible opacity-100"
                         : "invisible pointer-events-none opacity-0"
@@ -152,14 +153,14 @@ export function Header() {
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/safety-center/assessment"
-              className="hidden whitespace-nowrap rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-700 xl:inline-block"
+              className="hidden whitespace-nowrap rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-700 2xl:inline-block"
             >
               Free Safety Assessment
             </Link>
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="rounded-md p-2 text-slate-600 transition-colors hover:bg-slate-100 lg:hidden"
+              className="rounded-md p-2 text-slate-600 transition-colors hover:bg-slate-100 xl:hidden"
               aria-expanded={mobileOpen}
               aria-label="Toggle navigation menu"
             >
@@ -174,7 +175,7 @@ export function Header() {
 
         {/* Mobile navigation */}
         {mobileOpen && (
-          <div className="border-t border-slate-200 bg-white lg:hidden">
+          <div className="border-t border-slate-200 bg-white xl:hidden">
             <Container className="max-h-[75vh] overflow-y-auto py-4">
               <nav className="flex flex-col gap-1" aria-label="Mobile">
                 {mainNav.map((item) =>

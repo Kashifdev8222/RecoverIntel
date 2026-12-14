@@ -21,6 +21,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Safety net: nothing on the page may ever create horizontal scrolling.
+     `clip` (unlike `hidden`) does not break position: sticky. */
+  overflow-x: clip;
 }
 
 body {
